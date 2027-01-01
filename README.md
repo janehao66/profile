@@ -14,3 +14,7 @@ A single-page professional profile built with Angular 21.
 - `npm start`: run locally at http://localhost:4200
 - `npm test`: run the unit tests
 - `npm run build`: production build into `dist/`
+
+## Deployment
+
+Every push to `main` runs the tests, then builds and deploys the site to https://janehao66.github.io/profile/ using `.github/workflows/deploy.yml`.
