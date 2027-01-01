@@ -1,0 +1,7 @@
+<app-hero [profile]="profile" />
+<main>
+  <app-experience [roles]="profile.roles" />
+  <app-projects [projects]="profile.projects" />
+  <app-about [paragraphs]="profile.about" [skillGroups]="profile.skillGroups" />
+</main>
+<app-contact [email]="profile.email" [links]="profile.links" />

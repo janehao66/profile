@@ -1,0 +1,19 @@
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience</h2>
+  <ol>
+    @for (role of timeline(); track $index) {
+      <li>
+        <div class="when">
+          <p>{{ role.period }}</p>
+          <div class="track" aria-hidden="true">
+            <div class="bar" [style.margin-left.%]="role.offset" [style.width.%]="role.width"></div>
+          </div>
+        </div>
+        <div>
+          <h3>{{ role.title }}, {{ role.organisation }}</h3>
+          <p class="summary">{{ role.summary }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

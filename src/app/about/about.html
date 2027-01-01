@@ -1,0 +1,18 @@
+<section id="about" class="section" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="columns">
+    <div class="story">
+      @for (paragraph of paragraphs(); track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+    <dl>
+      @for (group of skillGroups(); track $index) {
+        <div>
+          <dt>{{ group.name }}</dt>
+          <dd>{{ group.skills.join(', ') }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

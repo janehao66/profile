@@ -1,0 +1,15 @@
+<header class="hero">
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>{{ profile().name }}</h1>
+    <p class="job">{{ profile().jobTitle }}, {{ profile().location }}</p>
+    <p class="lede">{{ profile().intro }}</p>
+    <a class="button" [href]="'mailto:' + profile().email">Email me</a>
+  </div>
+  <img [src]="profile().photo" [alt]="'Portrait of ' + profile().name" width="400" height="500" />
+</header>
