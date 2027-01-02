@@ -1,0 +1,14 @@
+<header>
+  <a class="name" routerLink="/">{{ name() }}</a>
+  <nav aria-label="Main">
+    @for (item of items; track item.link) {
+      <a
+        [routerLink]="item.link"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ item.label }}</a
+      >
+    }
+  </nav>
+</header>

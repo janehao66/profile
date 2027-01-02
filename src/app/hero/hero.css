@@ -1,103 +1,79 @@
 .hero {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(14rem, 27vw, 25rem);
-  column-gap: clamp(2rem, 5vw, 5rem);
-  padding: 1.5rem var(--gutter) 0;
-  background: var(--marigold);
+  align-items: end;
+  min-height: clamp(17rem, 34vh, 20rem);
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
 }
 
-nav {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem clamp(1rem, 5vw, 1.75rem);
-  margin-bottom: clamp(3rem, 8vw, 7rem);
+img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
 }
 
-nav a {
-  padding-block: 0.5rem;
-  font-weight: 550;
-  text-decoration-color: transparent;
+/* Darkens the side the text sits on, so it stays readable over any photo. */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(16 22 21 / 0.82),
+    rgb(16 22 21 / 0.55) 45%,
+    transparent 75%
+  );
 }
 
-nav a:hover {
-  text-decoration-color: currentColor;
-}
-
-.intro {
-  padding-bottom: clamp(3rem, 7vw, 6rem);
+.text {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--gutter) + min(34rem, 42vw));
+  padding: 2.5rem 0 2.5rem var(--gutter);
 }
 
 h1 {
-  font-size: clamp(3rem, 9vw, 8rem);
-  font-stretch: 125%;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
   overflow-wrap: break-word;
-  animation: widen 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  text-wrap: balance;
 }
 
-.job {
-  margin-top: 1.5rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.3;
+.subtitle {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.lede {
-  max-width: 34rem;
+.intro {
   margin-top: 1rem;
   font-size: 1.1875rem;
 }
 
-.button {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 0.8rem 1.6rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
-  text-decoration: none;
+.subtitle + .intro {
+  margin-top: 0.5rem;
 }
 
-.button:hover {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-img {
-  display: block;
-  align-self: end;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  margin-bottom: -3rem;
-}
-
-@keyframes widen {
-  from {
-    font-stretch: 62%;
-  }
-}
-
+/* On phones the text moves below the subject of the photo. */
 @media (max-width: 44rem) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
+    min-height: 19rem;
   }
 
-  .intro {
-    padding-bottom: 2.5rem;
+  .hero::before {
+    background: linear-gradient(to top, rgb(16 22 21 / 0.88), rgb(16 22 21 / 0.7) 55%, transparent);
   }
 
-  img {
-    width: 60%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  h1 {
-    animation: none;
+  .text {
+    max-width: none;
+    padding: var(--clear, 5rem) var(--gutter) 1.75rem;
   }
 }

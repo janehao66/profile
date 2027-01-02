@@ -1,0 +1,61 @@
+<app-hero
+  [title]="profile.name"
+  [subtitle]="profile.jobTitle"
+  [intro]="profile.intro"
+  [image]="profile.photo"
+  [imageAlt]="'Portrait of ' + profile.name"
+>
+  <a class="button" [href]="profile.linkedin">Connect on LinkedIn</a>
+</app-hero>
+
+<section class="section work" aria-labelledby="work-title">
+  <h2 id="work-title">At work</h2>
+  @for (story of profile.work; track $index) {
+    <article>
+      <img [src]="story.image" [alt]="story.imageAlt" loading="lazy" />
+      <div>
+        <h3>{{ story.title }}</h3>
+        <p>{{ story.text }}</p>
+      </div>
+    </article>
+  }
+  <p class="credentials">
+    <span>{{ profile.credentials.join(', ') }}</span>
+    <a [href]="profile.linkedin">See my full career on LinkedIn</a>
+  </p>
+</section>
+
+<section class="growing" aria-labelledby="growing-title">
+  <div class="growing-intro">
+    <h2 id="growing-title">{{ profile.growing.title }}</h2>
+    <p>{{ profile.growing.text }}</p>
+  </div>
+  <ol>
+    @for (milestone of profile.growing.milestones; track $index) {
+      <li>
+        <img [src]="milestone.image" [alt]="milestone.imageAlt" loading="lazy" />
+        <p class="year">{{ milestone.year }}</p>
+        <h3>{{ milestone.title }}</h3>
+        <p>{{ milestone.text }}</p>
+      </li>
+    }
+  </ol>
+  <figure>
+    <blockquote>{{ profile.growing.quote }}</blockquote>
+    <figcaption>
+      <a [href]="profile.growing.articleUrl">Read “How Do We Grow as Mothers?”</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="section off" aria-labelledby="off-title">
+  <div>
+    <h2 id="off-title">Off the clock</h2>
+    <p class="large">{{ profile.offTheClock.text }}</p>
+    <p class="links">
+      <a routerLink="/travel">See my travels</a>
+      <a routerLink="/vlogs">Watch my vlogs</a>
+    </p>
+  </div>
+  <img [src]="profile.offTheClock.image" [alt]="profile.offTheClock.imageAlt" loading="lazy" />
+</section>

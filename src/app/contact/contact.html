@@ -1,11 +1,4 @@
 <footer id="contact">
   <h2>Get in touch</h2>
-  <a class="email" [href]="'mailto:' + email()">{{ email() }}</a>
-  <ul>
-    @for (link of links(); track $index) {
-      <li>
-        <a [href]="link.url">{{ link.label }}</a>
-      </li>
-    }
-  </ul>
+  <a class="linkedin" [href]="linkedin()">Connect on LinkedIn</a>
 </footer>

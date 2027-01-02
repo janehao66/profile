@@ -1,7 +1,6 @@
-<app-hero [profile]="profile" />
-<main>
-  <app-experience [roles]="profile.roles" />
-  <app-projects [projects]="profile.projects" />
-  <app-about [paragraphs]="profile.about" [skillGroups]="profile.skillGroups" />
+<button class="skip" type="button" (click)="main.focus()">Skip to content</button>
+<app-header [name]="profile.name" />
+<main #main tabindex="-1">
+  <router-outlet />
 </main>
-<app-contact [email]="profile.email" [links]="profile.links" />
+<app-contact [linkedin]="profile.linkedin" />

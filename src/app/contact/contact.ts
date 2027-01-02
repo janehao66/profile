@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { Link } from '../profile';
 
 @Component({
   selector: 'app-contact',
@@ -7,6 +6,5 @@ import { Link } from '../profile';
   styleUrl: './contact.css',
 })
 export class Contact {
-  readonly email = input.required<string>();
-  readonly links = input.required<Link[]>();
+  readonly linkedin = input.required<string>();
 }

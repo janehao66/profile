@@ -30,6 +30,9 @@ jobs:
       - run: npm run build -- --base-href "${BASE_PATH%/}/"
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Pages has no router, so give each address a file. 404.html covers the rest.
+      - run: for page in community articles travel vlogs 404; do cp index.html "$page.html"; done
+        working-directory: dist/portfolio/browser
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/portfolio/browser

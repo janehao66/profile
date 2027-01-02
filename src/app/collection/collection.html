@@ -1,0 +1,39 @@
+<app-hero [title]="page().title" [intro]="page().intro" [image]="page().image" />
+<ul class="section" [class]="page().layout">
+  @for (entry of page().entries; track $index) {
+    <li>
+      @if (page().layout !== 'list' && entry.image) {
+        <img [src]="entry.image" alt="" loading="lazy" />
+      }
+      <p class="detail">{{ entry.detail }}</p>
+      <h2>
+        @if (entry.url) {
+          <a [href]="entry.url">{{ entry.title }}</a>
+        } @else {
+          {{ entry.title }}
+        }
+      </h2>
+      <p class="summary">{{ entry.summary }}</p>
+    </li>
+  }
+</ul>
+@if (page().more; as more) {
+  <section class="section">
+    <h2 class="more-title">{{ more.title }}</h2>
+    <ul class="list">
+      @for (entry of more.entries; track $index) {
+        <li>
+          <p class="detail">{{ entry.detail }}</p>
+          <h3>
+            @if (entry.url) {
+              <a [href]="entry.url">{{ entry.title }}</a>
+            } @else {
+              {{ entry.title }}
+            }
+          </h3>
+          <p class="summary">{{ entry.summary }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+}

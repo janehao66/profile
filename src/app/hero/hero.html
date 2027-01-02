@@ -1,15 +1,11 @@
-<header class="hero">
-  <nav aria-label="Main">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <div class="intro">
-    <h1>{{ profile().name }}</h1>
-    <p class="job">{{ profile().jobTitle }}, {{ profile().location }}</p>
-    <p class="lede">{{ profile().intro }}</p>
-    <a class="button" [href]="'mailto:' + profile().email">Email me</a>
+<section class="hero">
+  <img [src]="image()" [alt]="imageAlt()" />
+  <div class="text">
+    <h1>{{ title() }}</h1>
+    @if (subtitle(); as subtitle) {
+      <p class="subtitle">{{ subtitle }}</p>
+    }
+    <p class="intro">{{ intro() }}</p>
+    <ng-content />
   </div>
-  <img [src]="profile().photo" [alt]="'Portrait of ' + profile().name" width="400" height="500" />
-</header>
+</section>
